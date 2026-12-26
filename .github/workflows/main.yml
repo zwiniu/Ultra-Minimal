@@ -1,0 +1,52 @@
+name: Ultra Minimal build
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Pobierz projekt
+        uses: actions/checkout@v4
+
+      - name: Zainstaluj Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Odtwórz grafiki PNG
+        run: python3 tools/decode-assets.py
+
+      - name: Zbuduj APK i AAB
+        run: gradle --no-daemon assembleRelease bundleRelease
+
+      - name: Przygotuj pliki do pobrania
+        run: |
+          cp app/build/outputs/apk/release/app-release-unsigned.apk ultra-minimal-unsigned.apk
+          cp app/build/outputs/bundle/release/app-release.aab ultra-minimal-unsigned.aab
+          python3 - <<'PY'
+          import zipfile
+          names = zipfile.ZipFile('ultra-minimal-unsigned.aab').namelist()
+          dex = [n for n in names if n.endswith('.dex')]
+          print('AAB entries:', len(names), 'dex:', dex)
+          assert not dex, 'AAB zawiera .dex'
+          PY
+
+      - name: Opublikuj APK i AAB w Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0
+          name: Ultra Minimal 1.0
+          body: Tarcza Wear OS Ultra Minimal 1.0 (niepodpisany APK i AAB; podpisywanie kluczem wydawcy poza repozytorium).
+          fail_on_unmatched_files: true
+          files: |
+            ultra-minimal-unsigned.apk
+            ultra-minimal-unsigned.aab
