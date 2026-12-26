@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="slot_battery">Góra – bateria</string>
+    <string name="slot_steps">Dół – kroki</string>
+    <string name="slot_temperature">Lewo – temperatura</string>
+</resources>

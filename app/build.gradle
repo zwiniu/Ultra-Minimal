@@ -1,0 +1,49 @@
+plugins { id 'com.android.application' }
+android {
+    namespace 'pl.zwiniu.ultraminimal'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'pl.zwiniu.ultraminimal'
+        minSdk 34
+        targetSdk 35
+        versionCode 1
+        versionName "1.0"
+    }
+    buildTypes {
+        release {
+            minifyEnabled true
+            shrinkResources false
+        }
+    }
+    buildFeatures { buildConfig false }
+    packaging {
+        resources { excludes += ['META-INF/*'] }
+    }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+}
+
+// Watch Face Format bundles must be resource-only: Play rejects any .dex.
+// AGP still emits an (empty) classes.dex, so strip dex entries from the
+// AAB right after bundling, before the workflow signs it with jarsigner.
+tasks.register('stripDexFromBundle') {
+    doLast {
+        def aab = file("$buildDir/outputs/bundle/release/app-release.aab")
+        if (!aab.exists()) return
+        def tmp = file("$buildDir/outputs/bundle/release/app-release-nodex.aab")
+        def zin = new java.util.zip.ZipInputStream(new FileInputStream(aab))
+        def zout = new java.util.zip.ZipOutputStream(new FileOutputStream(tmp))
+        def entry
+        while ((entry = zin.nextEntry) != null) {
+            if (entry.name.endsWith('.dex')) continue
+            zout.putNextEntry(new java.util.zip.ZipEntry(entry.name))
+            zin.transferTo(zout)
+            zout.closeEntry()
+        }
+        zin.close(); zout.close()
+        aab.delete()
+        tmp.renameTo(aab)
+    }
+}
+tasks.matching { it.name == 'bundleRelease' }.configureEach {
+    finalizedBy 'stripDexFromBundle'
+}

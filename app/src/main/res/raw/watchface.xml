@@ -1,0 +1,194 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ultra Minimal: replica of the original minimal analog face from the photo.
+     Black dial, thick white rounded hands, thin orange second hand, center ring.
+     Fields: battery top, date right, steps bottom, temperature (Celsius) left. -->
+<WatchFace width="450" height="450">
+  <Metadata key="PREVIEW_TIME" value="10:09:35" />
+  <Scene backgroundColor="#000000">
+
+    <!-- TOP: battery -->
+    <ComplicationSlot x="140" y="30" width="170" height="56" slotId="0"
+        displayName="@string/slot_battery"
+        supportedTypes="SHORT_TEXT RANGED_VALUE EMPTY" isCustomizable="TRUE">
+      <Variant mode="AMBIENT" target="alpha" value="0" />
+      <DefaultProviderPolicy defaultSystemProvider="WATCH_BATTERY"
+          defaultSystemProviderType="SHORT_TEXT" />
+      <BoundingBox x="0" y="0" width="170" height="56" />
+      <Complication type="SHORT_TEXT">
+        <PartImage x="18" y="11" width="34" height="34" tintColor="#FFFFFFFF">
+          <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]" />
+        </PartImage>
+        <PartText x="58" y="6" width="106" height="44">
+          <Text align="LEFT" maxLines="1">
+            <Font family="sans-serif" weight="BOLD" size="34" color="#FFFFFFFF">
+              <Template>%s<Parameter expression="[COMPLICATION.TEXT]" /></Template>
+            </Font>
+          </Text>
+        </PartText>
+      </Complication>
+      <Complication type="RANGED_VALUE">
+        <PartImage x="18" y="11" width="34" height="34" tintColor="#FFFFFFFF">
+          <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]" />
+        </PartImage>
+        <PartText x="58" y="6" width="106" height="44">
+          <Text align="LEFT" maxLines="1">
+            <Font family="sans-serif" weight="BOLD" size="34" color="#FFFFFFFF">
+              <Template>%s<Parameter expression="[COMPLICATION.TEXT]" /></Template>
+            </Font>
+          </Text>
+        </PartText>
+      </Complication>
+      <Complication type="EMPTY">
+        <PartImage x="18" y="11" width="34" height="34">
+          <Image resource="ico_battery" />
+        </PartImage>
+        <PartText x="58" y="6" width="106" height="44">
+          <Text align="LEFT" maxLines="1">
+            <Font family="sans-serif" weight="BOLD" size="34" color="#FFFFFFFF">
+              <Template>%d%%<Parameter expression="[BATTERY_PERCENT]" /></Template>
+            </Font>
+          </Text>
+        </PartText>
+      </Complication>
+    </ComplicationSlot>
+
+    <!-- BOTTOM: steps -->
+    <ComplicationSlot x="125" y="364" width="200" height="56" slotId="1"
+        displayName="@string/slot_steps"
+        supportedTypes="SHORT_TEXT RANGED_VALUE EMPTY" isCustomizable="TRUE">
+      <Variant mode="AMBIENT" target="alpha" value="0" />
+      <DefaultProviderPolicy defaultSystemProvider="STEP_COUNT"
+          defaultSystemProviderType="SHORT_TEXT" />
+      <BoundingBox x="0" y="0" width="200" height="56" />
+      <Complication type="SHORT_TEXT">
+        <PartImage x="23" y="11" width="34" height="34" tintColor="#FFFF7A1A">
+          <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]" />
+        </PartImage>
+        <PartText x="63" y="6" width="132" height="44">
+          <Text align="LEFT" maxLines="1">
+            <Font family="sans-serif" weight="BOLD" size="34" color="#FFFFFFFF">
+              <Template>%s<Parameter expression="[COMPLICATION.TEXT]" /></Template>
+            </Font>
+          </Text>
+        </PartText>
+      </Complication>
+      <Complication type="RANGED_VALUE">
+        <PartImage x="23" y="11" width="34" height="34" tintColor="#FFFF7A1A">
+          <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]" />
+        </PartImage>
+        <PartText x="63" y="6" width="132" height="44">
+          <Text align="LEFT" maxLines="1">
+            <Font family="sans-serif" weight="BOLD" size="34" color="#FFFFFFFF">
+              <Template>%s<Parameter expression="[COMPLICATION.TEXT]" /></Template>
+            </Font>
+          </Text>
+        </PartText>
+      </Complication>
+      <Complication type="EMPTY">
+        <PartImage x="23" y="11" width="34" height="34">
+          <Image resource="ico_steps" />
+        </PartImage>
+        <PartText x="63" y="6" width="132" height="44">
+          <Text align="LEFT" maxLines="1">
+            <Font family="sans-serif" weight="BOLD" size="34" color="#FFFFFFFF">
+              <Template>%d<Parameter expression="[STEP_COUNT]" /></Template>
+            </Font>
+          </Text>
+        </PartText>
+      </Complication>
+    </ComplicationSlot>
+
+    <!-- LEFT: temperature in Celsius (converted if the watch reports Fahrenheit) -->
+    <ComplicationSlot x="17" y="197" width="110" height="56" slotId="2"
+        displayName="@string/slot_temperature"
+        supportedTypes="SHORT_TEXT RANGED_VALUE EMPTY" isCustomizable="TRUE">
+      <Variant mode="AMBIENT" target="alpha" value="0" />
+      <DefaultProviderPolicy defaultSystemProvider="EMPTY"
+          defaultSystemProviderType="EMPTY" />
+      <BoundingBox x="0" y="0" width="110" height="56" />
+      <Complication type="SHORT_TEXT">
+        <PartText x="0" y="6" width="110" height="44">
+          <Text align="CENTER" maxLines="1">
+            <Font family="sans-serif" weight="BOLD" size="36" color="#FFFFFFFF">
+              <Template>%s<Parameter expression="[COMPLICATION.TEXT]" /></Template>
+            </Font>
+          </Text>
+        </PartText>
+      </Complication>
+      <Complication type="RANGED_VALUE">
+        <PartText x="0" y="6" width="110" height="44">
+          <Text align="CENTER" maxLines="1">
+            <Font family="sans-serif" weight="BOLD" size="36" color="#FFFFFFFF">
+              <Template>%s<Parameter expression="[COMPLICATION.TEXT]" /></Template>
+            </Font>
+          </Text>
+        </PartText>
+      </Complication>
+      <Complication type="EMPTY">
+        <Condition>
+          <Expressions>
+            <Expression name="weatherReady">[WEATHER.IS_AVAILABLE]</Expression>
+          </Expressions>
+          <Compare expression="weatherReady">
+            <PartText x="0" y="6" width="110" height="44">
+              <Text align="CENTER" maxLines="1">
+                <Font family="sans-serif" weight="BOLD" size="36" color="#FFFFFFFF">
+                  <Template>%d°C<Parameter expression="[WEATHER.TEMPERATURE_UNIT] == 1 ? [WEATHER.TEMPERATURE] : (([WEATHER.TEMPERATURE] - 32) * 5) / 9" /></Template>
+                </Font>
+              </Text>
+            </PartText>
+          </Compare>
+          <Default>
+            <PartText x="0" y="6" width="110" height="44">
+              <Text align="CENTER" maxLines="1">
+                <Font family="sans-serif" weight="BOLD" size="36" color="#FFFFFFFF">—°C</Font>
+              </Text>
+            </PartText>
+          </Default>
+        </Condition>
+      </Complication>
+    </ComplicationSlot>
+
+    <!-- RIGHT: date, same stacked format as the original (SOB. / 26) -->
+    <Group x="328" y="182" width="100" height="86" name="date">
+      <PartText x="0" y="0" width="100" height="30">
+        <Text align="CENTER" maxLines="1">
+          <Font family="sans-serif" weight="BOLD" size="23" color="#FFFFFFFF">
+            <Upper>
+              <Template>%s<Parameter expression="[DAY_OF_WEEK_S]" /></Template>
+            </Upper>
+          </Font>
+        </Text>
+      </PartText>
+      <PartText x="0" y="28" width="100" height="54">
+        <Text align="CENTER" maxLines="1">
+          <Font family="sans-serif" weight="BOLD" size="44" color="#FFFFFFFF">
+            <Template>%d<Parameter expression="[DAY]" /></Template>
+          </Font>
+        </Text>
+      </PartText>
+    </Group>
+
+    <!-- Hands: white rounded bars stopping short of the center ring,
+         thin orange second hand with a short tail. -->
+    <AnalogClock x="0" y="0" width="450" height="450">
+      <HourHand x="213" y="107" width="24" height="132" resource="hourhand"
+          pivotX="0.5" pivotY="0.8939">
+        <Variant mode="AMBIENT" target="alpha" value="160" />
+      </HourHand>
+      <MinuteHand x="215" y="47" width="20" height="192" resource="minutehand"
+          pivotX="0.5" pivotY="0.9271">
+        <Variant mode="AMBIENT" target="alpha" value="160" />
+      </MinuteHand>
+      <SecondHand x="221" y="30" width="8" height="240" resource="secondhand"
+          pivotX="0.5" pivotY="0.8125">
+        <Variant mode="AMBIENT" target="alpha" value="0" />
+        <Sweep frequency="15" />
+      </SecondHand>
+    </AnalogClock>
+    <PartImage x="210" y="210" width="30" height="30">
+      <Image resource="center" />
+    </PartImage>
+
+  </Scene>
+</WatchFace>
